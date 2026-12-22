@@ -65,7 +65,7 @@ Real Kling 4 clips with the exact prompts that made them. Click a clip to watch 
 
 <a href="./assets/clips/hero.mp4"><img src="./assets/hero.gif" width="640" alt="Kling 4 example: parkour runner vaults a rooftop railing at dawn, silent preview"></a>
 
-Video prompt (`kling-4.0`, 5 s, 720p):
+Video prompt (`kling-4.0-frames`, 5 s, 720p):
 
 ```text
 Parkour at dawn. A young runner in a grey hoodie sprints across the gravel rooftop, vaults the railing with both hands and drops a short distance onto the next roof, landing on his feet and rolling forward, camera chasing behind at shoulder height. Real stunt-film look, real weight and momentum, city in soft blue dawn light, correct anatomy, no text. Sound: footsteps on gravel, breath, wind, the landing.
@@ -84,7 +84,7 @@ Real 35mm stunt-film still, shoulder-height camera a few metres behind a young r
 
 <a href="./assets/clips/action.mp4"><img src="./assets/previews/action.gif" width="640" alt="Kling 4 example: bike courier rides through rainy night traffic, silent preview"></a>
 
-Video prompt (`kling-4.0`, 5 s, 720p):
+Video prompt (`kling-4.0-frames`, 5 s, 720p):
 
 ```text
 A bike courier rides through rainy night traffic, weaving between the slow cars, the camera tracking alongside him from the pavement at waist height, headlights and reflections on wet asphalt. Real 35mm film look, one bicycle with two round wheels turning naturally, his legs pedalling, correct anatomy, no text. Sound: rain, tyres hissing, a car horn.
@@ -107,14 +107,14 @@ Get an API key at [platform.imagine.art](https://platform.imagine.art/?utm_sourc
 export IMAGINE_API_KEY=your_key
 ```
 
-Kling 4 on the API is image-to-video: make a start frame (any image model; here `imagineart-2.0`), then animate it.
+`kling-4.0-frames` is image-to-video: make a start frame (any image model; here `imagineart-2.0`), then animate it.
 
 ### curl
 
 ```bash
 curl -s https://api.imagine.art/v1/video/generate \
   -H "Authorization: Bearer $IMAGINE_API_KEY" -H "Content-Type: application/json" \
-  -d '{"model": "kling-4.0", "input": {"image_url": "https://…/start.jpg", "prompt": "the rider leans into the turn as the sun breaks through", "duration": "5", "resolution": "720p"}}'
+  -d '{"model": "kling-4.0-frames", "input": {"image_url": "https://…/start.jpg", "prompt": "the rider leans into the turn as the sun breaks through", "duration": "5", "resolution": "720p"}}'
 # -> {"status":"success","data":{"id":"…"}}. Poll GET /v1/generations/<id>/status until data.status is "completed"; the clip is data.videos[0].url
 ```
 
@@ -133,7 +133,7 @@ const frame = await imagine.image.generate({
 });
 
 const clip = await imagine.video.generate({
-  model: "kling-4.0",
+  model: "kling-4.0-frames",
   input: { image_url: frame.images?.[0]?.url, prompt: "the rider leans into the turn as the sun breaks through", duration: "5", resolution: "720p" },
 });
 
@@ -154,7 +154,7 @@ claude mcp add --transport http --scope user ImagineArt https://mcp.imagine.art 
 
 ## Kling 4 parameters
 
-`POST https://api.imagine.art/v1/video/generate` with `{"model": "kling-4.0", "input": {…}}`. Mode: image-to-video.
+`POST https://api.imagine.art/v1/video/generate` with `{"model": "kling-4.0-frames", "input": {…}}`. Mode: image-to-video.
 
 | Input | Type | Required | Range | Example |
 |---|---|---|---|---|
@@ -163,7 +163,7 @@ claude mcp add --transport http --scope user ImagineArt https://mcp.imagine.art 
 | `duration` | string | no | "3" to "30" seconds | `"5"` |
 | `resolution` | string | no | "720p" or "1080p" | `"720p"` |
 
-Output is MP4 with an AAC stereo track. Live list: `GET https://api.imagine.art/v1/models/kling-4.0`.
+Output is MP4 with an AAC stereo track. Live list: `GET https://api.imagine.art/v1/models/kling-4.0-frames`.
 
 ## Kling 4 prompt tips
 
@@ -190,9 +190,9 @@ Made a good Kling 4 clip? [Share the prompt](https://github.com/imagine-art/klin
 
 **Can I use the videos commercially?** See ImagineArt's terms on [platform.imagine.art](https://platform.imagine.art/?utm_source=github&utm_medium=repo&utm_campaign=kling-4-api&utm_content=faq-terms).
 
-**Kling 4 vs Seedance 2.5: which should I use?** Kling 4: 3 to 30 s, 720p or 1080p. Seedance 2.5: 3 to 12 s, 480p to 1080p, multi-shot prompts. Both made the same tea clip [above](#same-prompt-4-models); see [Seedance 2.5 API](https://github.com/imagine-art/seedance-2.5-api) for its examples.
+**Kling 4 vs Seedance 2.5: which should I use?** Kling 4: 3 to 30 s, 720p or 1080p. Seedance 2.5: 4 to 30 s, 480p to 1080p, multi-shot prompts. Both made the same tea clip [above](#same-prompt-4-models); see [Seedance 2.5 API](https://github.com/imagine-art/seedance-2.5-api) for its examples.
 
-**Is text-to-video available?** Not through the API: `image_url` is required. Make the start frame with any image model, as in the quickstart.
+**Is text-to-video available?** Yes: send a `prompt` and no `image_url` to `kling-4.0`. To animate an image, use `kling-4.0-frames`, as in the quickstart.
 
 ## Related projects
 

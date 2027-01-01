@@ -120,6 +120,8 @@ curl -s https://api.imagine.art/v1/video/generate \
 
 Full loop with the start frame and polling: [`examples/curl.sh`](./examples/curl.sh).
 
+All three examples print each generation's id as soon as it starts. If one stops before the clip is ready, pass it the id to pick the same job up again without paying for a new one: `bash examples/curl.sh GENERATION_ID` (the same for `python.py` and `node.mjs`). They wait up to 15 minutes for each generation and never send a paid request twice. To run their tests, with no key and no credits: `python3 -m unittest discover -s tests`.
+
 ### Node.js with [@imagineartofficial/sdk](https://github.com/imagine-art/imagine-js)
 
 ```js
@@ -182,7 +184,7 @@ Made a good Kling 4 clip? [Share the prompt](https://github.com/imagine-art/klin
 
 **Is there a free tier?** Plans and any free credits are listed on [platform.imagine.art](https://platform.imagine.art/?utm_source=github&utm_medium=repo&utm_campaign=kling-4-api&utm_content=faq-free).
 
-**How do I call the Kling 4 API from Python?** POST JSON to `/v1/video/generate` and poll `/v1/generations/<id>/status`. [`examples/python.py`](./examples/python.py) does it in about 40 lines with `requests`.
+**How do I call the Kling 4 API from Python?** POST JSON to `/v1/video/generate` and poll `/v1/generations/<id>/status`. [`examples/python.py`](./examples/python.py) does it with `requests` only.
 
 **How long can a Kling 4 clip be?** 30 seconds (`duration` "3" to "30").
 
